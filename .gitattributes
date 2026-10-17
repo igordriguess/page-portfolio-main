@@ -112,5 +112,8 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+*.jpg !text !filter !merge !diff
+*.jpeg !text !filter !merge !diff
+*.webp !text !filter !merge !diff
 public/apple-touch-icon.png !text !filter !merge !diff
 public/favicon-48.png !text !filter !merge !diff

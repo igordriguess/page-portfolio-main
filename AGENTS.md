@@ -12,9 +12,13 @@ Run `npm run dev`. The server always runs on port **8443** (`strictPort` is enab
 ## Project Structure
 
 - `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Page component, including the PT/EN language toggle
-- `src/i18n.ts` - All page copy in Portuguese and English
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
+- `src/App.tsx` - App shell: sidebar (desktop) / top bar + full-screen menu (mobile), PT/EN toggle, hash routing, 1–5 keyboard shortcuts
+- `src/router.ts` - Tiny hash router (`#/sobre`, `#/projetos`); maps old one-page anchors (`#contato`, etc.) to the new pages
+- `src/pages/` - One component per page: `Home`, `About` (`#/sobre`), `Journey` (`#/trajetoria`), `Projects` (`#/projetos`), `Skills` (`#/habilidades`)
+- `src/components/` - Shared UI (`PageHeader`, `NextLink`, `ContactPanel`, `ProjectArt` (one SVG illustration per project), `OrbitBadge`, `Icon`, ...)
+- `src/data.ts` - Non-translated data: contact links, page order, jobs with dates, certifications, tech stack
+- `src/i18n.ts` - All page copy in Portuguese and English; `src/i18n-context.ts` exposes it via `useI18n()`
+- `src/index.css` - Global CSS entrypoint, Tailwind CSS v4 import and theme tokens (`ground`, `paper`, `lime`)
 - `src/imports/` - Resume PDFs (`Igor Rodrigues.pdf` in PT, `Igor Rodrigues - EN.pdf` in EN)
 - `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
 - `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts

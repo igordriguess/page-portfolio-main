@@ -6,7 +6,7 @@ import ContactPanel from "./components/ContactPanel";
 import Footer from "./components/Footer";
 import Icon from "./components/Icon";
 import LanguageToggle from "./components/LanguageToggle";
-import { PAGES, delay, pad } from "./data";
+import { PAGES, delay } from "./data";
 import { dictionaries, type Language } from "./i18n";
 import { I18nContext } from "./i18n-context";
 import About from "./pages/About";
@@ -131,7 +131,7 @@ function App() {
     }[key];
   }
 
-  const navItems = PAGES.map((item, index) => ({ ...item, number: pad(index + 1), label: t.nav[item.key], active: knownPage && index === pageIndex }));
+  const navItems = PAGES.map((item, index) => ({ ...item, label: t.nav[item.key], active: knownPage && index === pageIndex }));
 
   return (
     <I18nContext.Provider value={{ t, language }}>
@@ -158,21 +158,18 @@ function App() {
                   aria-current={item.active ? "page" : undefined}
                   className={`nav-link group flex items-center gap-4 rounded-xl px-3 py-2.5 transition-colors ${item.active ? "bg-paper/6 text-paper" : "text-paper/55 hover:text-paper"}`}
                 >
-                  <span className={`font-mono text-xs transition-colors ${item.active ? "text-lime" : "text-paper/30 group-hover:text-paper/60"}`}>{item.number}</span>
                   <span className="text-[15px] font-medium">{item.label}</span>
                   {item.active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-lime" aria-hidden="true" />}
                 </a>
               </li>
             ))}
           </ol>
-          <p className="mt-6 hidden px-3 text-xs leading-relaxed text-paper/30 xl:block">{t.nav.keyboardHint}</p>
         </nav>
 
         <div className="mt-auto space-y-6 pt-10">
           <ContactPanel resume={resume} />
-          <div className="flex items-center justify-between border-t border-paper/10 pt-5">
+          <div className="flex border-t border-paper/10 pt-5">
             <LanguageToggle language={language} onChange={changeLanguage} label={t.languageToggle} />
-            <span className="font-mono text-[11px] text-paper/30">© {new Date().getFullYear()}</span>
           </div>
         </div>
       </aside>
@@ -184,7 +181,7 @@ function App() {
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-lime text-xs font-extrabold text-ground">IR</span>
             {knownPage && (
               <span className="truncate font-mono text-xs text-paper/55">
-                <span className="text-lime">{pad(pageIndex + 1)}</span>/{pad(PAGES.length)} · {t.nav[PAGES[pageIndex].key]}
+                {t.nav[PAGES[pageIndex].key]}
               </span>
             )}
           </a>
@@ -211,7 +208,6 @@ function App() {
               {navItems.map((item, index) => (
                 <li key={item.key} className="rise" style={delay(index * 40)}>
                   <a href={href(item.path)} onClick={() => setMenuOpen(false)} aria-current={item.active ? "page" : undefined} className="flex items-baseline gap-4 border-b border-paper/10 py-4">
-                    <span className={`font-mono text-xs ${item.active ? "text-lime" : "text-paper/35"}`}>{item.number}</span>
                     <span className={`text-4xl font-bold tracking-[-0.04em] ${item.active ? "text-lime" : "text-paper"}`}>{item.label}</span>
                   </a>
                 </li>

@@ -37,8 +37,8 @@ const pt = {
   },
   home: {
     greeting: "Olá, eu sou",
-    headlineStart: "Eu desenho nuvens",
-    headlineAccent: "que não caem.",
+    headlineStart: "Desenho arquiteturas resilientes",
+    headlineAccent: "sem extrapolar os custos.",
     description: "Arquiteto multicloud com foco em IaC e DevOps. Transformo desafios complexos de infraestrutura em ambientes seguros, resilientes e simples de operar.",
     photoAlt: "Foto de Igor Rodrigues",
     badge: "CLOUD ARCHITECT • OCI • AWS • AZURE • ",
@@ -249,8 +249,8 @@ const en: Dictionary = {
   },
   home: {
     greeting: "Hi, I'm",
-    headlineStart: "I design clouds",
-    headlineAccent: "that don't fall.",
+    headlineStart: "I design resilient architectures",
+    headlineAccent: "without blowing the budget.",
     description: "Multicloud architect focused on IaC and DevOps. I turn complex infrastructure challenges into secure, resilient environments that are simple to operate.",
     photoAlt: "Photo of Igor Rodrigues",
     badge: "CLOUD ARCHITECT • OCI • AWS • AZURE • ",

@@ -133,6 +133,42 @@ h3 {
     color: rgba(239, 237, 228, 0.65);
   }
 
+  /* Tools a project was built with: an even grid of hairline tiles, official mark + name.
+     Columns are equal everywhere; long names wrap inside their tile instead of breaking the grid. */
+  .tool-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+  }
+
+  .tool-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid rgba(239, 237, 228, 0.08);
+    border-radius: 0.5rem;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.15rem;
+    color: rgba(239, 237, 228, 0.78);
+    transition:
+      border-color 250ms ease,
+      background-color 250ms ease,
+      color 250ms ease;
+  }
+
+  .tool-tile:hover {
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+    background: color-mix(in srgb, var(--brand) 6%, transparent);
+    color: var(--color-paper);
+  }
+
+  @media (min-width: 640px) {
+    .tool-list {
+      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    }
+  }
+
   .btn-lime {
     background: var(--color-lime);
     color: var(--color-ground);

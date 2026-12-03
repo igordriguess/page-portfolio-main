@@ -34,17 +34,24 @@ export const certifications = [
   { name: "OCI Migration Architect Professional", issuer: "Oracle Cloud", year: "2026" },
   { name: "Sophos Endpoint Engineer", issuer: "Sophos", year: "2026" },
   { name: "Sophos Firewall Engineer", issuer: "Sophos", year: "2026" },
-  { name: "OCI Architect Associate", issuer: "Oracle Cloud", year: "2025" },
-  { name: "Microsoft Azure Fundamentals", issuer: "Microsoft", year: "2024" },
+  { name: "OCI Architect Associate", issuer: "Oracle Cloud", year: "2026" },
+  { name: "Microsoft Azure Fundamentals", issuer: "Microsoft", year: "2025" },
   { name: "ITIL 4 Foundation", issuer: "PeopleCert", year: "2022" },
 ];
 
 // Order matches t.skills.areas
 export const stack: { icon: IconName; tags: string[] }[] = [
-  { icon: "cloud", tags: ["OCI", "AWS", "Azure", "GCP", "Huawei Cloud"] },
+  { icon: "cloud", tags: ["OCI", "AWS", "Azure", "GCP"] },
   { icon: "layers", tags: ["Terraform", "Ansible", "Jenkins", "Kubernetes", "Podman"] },
   { icon: "code", tags: ["Python", "TypeScript", "Bash", "PowerShell", "Java"] },
   { icon: "shield", tags: ["Grafana", "Datadog", "Zabbix", "FortiGate", "Sophos"] },
+];
+
+// Order matches t.projects.items: the tools each project was built with
+export const projectTools: string[][] = [
+  ["OCI", "Terraform", "Kubernetes", "Oracle Database", "SQL Server", "Ansible"],
+  ["Python", "React", "TypeScript", "FastAPI", "PostgreSQL", "MCP"],
+  ["Python", "React", "TypeScript", "OCI", "WebSocket", "Zabbix", "Grafana", "Claude AI"],
 ];
 
 export const CLOUD_COUNT = stack[0].tags.length;

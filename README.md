@@ -1,6 +1,6 @@
 # Igor Rodrigues · Portfólio
 
-Portfólio pessoal de **Igor Rodrigues**, Cloud Solutions Architect com mais de 8 anos de experiência em infraestrutura, arquitetura multicloud (OCI, AWS, Azure, GCP e Huawei Cloud), IaC e automação.
+Portfólio pessoal de **Igor Rodrigues**, Cloud Solutions Architect com mais de 8 anos de experiência em DevOps e infraestrutura, arquitetura multicloud (OCI, AWS, Azure e GCP), IaC e automação.
 
 O site é dividido em páginas próprias — cada uma com o seu conteúdo — e está disponível em português e inglês.
 
@@ -11,7 +11,7 @@ O site é dividido em páginas próprias — cada uma com o seu conteúdo — e 
 | 01 | **Início** | `#/` | Foto com selo, cargo atual, apresentação, números da carreira e atalhos para as outras páginas |
 | 02 | **Sobre** | `#/sobre` | História, "em poucas palavras", frase pessoal e como eu penso um projeto |
 | 03 | **Trajetória** | `#/trajetoria` | Gráfico em escada com o tempo em cada cargo, linha do tempo e formação |
-| 04 | **Projetos** | `#/projetos` | Cada projeto com uma explicação breve e uma ilustração própria em SVG |
+| 04 | **Projetos** | `#/projetos` | Cada projeto com uma explicação breve, uma ilustração própria em SVG e as ferramentas usadas, com os logos oficiais |
 | 05 | **Habilidades** | `#/habilidades` | Habilidades pessoais, stack técnica por área e certificações |
 
 ## Destaques
@@ -20,9 +20,9 @@ O site é dividido em páginas próprias — cada uma com o seu conteúdo — e 
 - **Contato sempre à mão:** e-mail (clique para copiar), LinkedIn, GitHub, WhatsApp e download do CV ficam na barra lateral (desktop) e no menu (celular).
 - **Atalhos de teclado:** as teclas `1`–`5` trocam de página e `Esc` fecha o menu.
 - **Bilíngue (PT/EN):** idioma detectado pelo navegador, com alternância manual que fica salva. O currículo baixado acompanha o idioma.
-- **Dados que se atualizam sozinhos:** anos de experiência e a duração de cada cargo são calculados a partir das datas.
+- **Dados que se atualizam sozinhos:** anos de experiência e a duração de cada cargo são calculados a partir das datas; os números do Início (clouds, certificações e projetos) acompanham as listas em `src/data.ts` e `src/i18n.ts`.
 - **Responsivo e acessível:** pensado para celular, tablet e desktop, com navegação por teclado, foco no título ao trocar de página e animações desligadas para quem prefere movimento reduzido.
-- **Leve:** sem bibliotecas além do React; ilustrações em SVG e foto em WebP no tamanho certo para cada tela.
+- **Leve:** sem bibliotecas além do React; ilustrações e logos em SVG embutidos no código (sem requisições externas) e foto em WebP no tamanho certo para cada tela.
 
 ## Tecnologias
 
@@ -30,6 +30,7 @@ O site é dividido em páginas próprias — cada uma com o seu conteúdo — e 
 - [Vite 8](https://vite.dev/)
 - [Tailwind CSS v4](https://tailwindcss.com/)
 - Fontes: Geist, Instrument Serif e JetBrains Mono (Google Fonts)
+- Logos das ferramentas: [Simple Icons](https://simpleicons.org/) (CC0); Oracle e Zabbix desenhados à parte
 
 ## Como rodar localmente
 
@@ -63,7 +64,7 @@ src/
 ├── i18n-context.ts     # acesso aos textos via useI18n()
 ├── index.css           # estilos globais e tema (cores ground, paper e lime)
 ├── pages/              # uma página por arquivo: Home, About, Journey, Projects, Skills
-├── components/         # peças compartilhadas: PageHeader, NextLink, ContactPanel, ProjectArt, Footer…
+├── components/         # peças compartilhadas: PageHeader, NextLink, ContactPanel, ProjectArt, ToolList, ToolLogo, Footer…
 ├── assets/             # foto otimizada (WebP + JPG)
 └── imports/            # currículos em PDF (PT e EN)
 ```
@@ -72,6 +73,7 @@ src/
 
 - **Textos:** ficam em `src/i18n.ts`, nas versões `pt` e `en`. O TypeScript avisa se uma das versões ficar sem algum texto.
 - **Cargos, certificações, stack e contatos:** em `src/data.ts`. As datas dos cargos (`start`/`end`) alimentam o gráfico da Trajetória e os anos de experiência.
+- **Ferramentas de cada projeto:** em `projectTools`, no `src/data.ts` (uma lista por projeto, na mesma ordem de `projects.items`). O logo de cada nome é mapeado em `src/components/ToolLogo.tsx`; um nome sem logo mapeado aparece com um ícone genérico.
 - **Ilustrações dos projetos:** em `src/components/ProjectArt.tsx` (uma por projeto, na mesma ordem de `projects.items`). Os rótulos dentro delas ficam em `projects.art`, no `src/i18n.ts`.
 - **Cores e fontes:** tokens no início de `src/index.css`.
 - **Currículo:** substitua os PDFs em `src/imports/`, mantendo os mesmos nomes.

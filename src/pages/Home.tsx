@@ -14,9 +14,9 @@ export default function Home({ resume }: { resume: { url: string; fileName: stri
 
   const stats = [
     { value: `${yearsOfExperience()}+`, label: home.stats.years },
-    { value: String(CLOUD_COUNT), label: home.stats.clouds },
-    { value: String(certifications.length), label: home.stats.certs },
-    { value: pad(t.projects.items.length), label: home.stats.projects },
+    { value: `${CLOUD_COUNT}+`, label: home.stats.clouds },
+    { value: `${certifications.length}+`, label: home.stats.certs },
+    { value: String(t.projects.items.length), label: home.stats.projects },
   ];
 
   const explore = PAGES.slice(1).map((page, index) => ({

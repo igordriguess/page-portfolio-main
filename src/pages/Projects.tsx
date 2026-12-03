@@ -1,7 +1,8 @@
 import NextLink from "../components/NextLink";
 import PageHeader from "../components/PageHeader";
 import ProjectArt from "../components/ProjectArt";
-import { delay, pad } from "../data";
+import ToolList from "../components/ToolList";
+import { delay, pad, projectTools } from "../data";
 import { useI18n } from "../i18n-context";
 
 export default function Projects() {
@@ -54,6 +55,8 @@ export default function Projects() {
                   <ProjectArt index={index} art={projects.art} label={project.title} />
                 </div>
               </div>
+
+              <ToolList tools={projectTools[index]} />
             </article>
           </li>
         ))}

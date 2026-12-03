@@ -12,8 +12,6 @@ export default function Skills() {
   const { t } = useI18n();
   const skills = t.skills;
 
-  const latestYear = certifications[0].year;
-  const recentCount = certifications.filter((cert) => cert.year === latestYear).length;
 
   return (
     <>
@@ -69,23 +67,20 @@ export default function Skills() {
       </section>
 
       <section className="mt-24">
-        <SectionTitle aside={skills.certsRecent(recentCount, latestYear)}>{skills.certsTitle}</SectionTitle>
+        <SectionTitle>{skills.certsTitle}</SectionTitle>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {certifications.map((cert, index) => {
-            const recent = cert.year === latestYear;
-            return (
-              <li key={cert.name} className="rise card card-hover flex flex-col justify-between gap-8 rounded-3xl p-6" style={delay(index * 50)}>
-                <div className="flex items-start justify-between gap-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/45">{cert.issuer}</p>
-                  <span className={`outline-number text-3xl font-extrabold leading-none tracking-tighter ${recent ? "outline-number-lime" : ""}`}>{cert.year}</span>
-                </div>
-                <p className="flex items-start gap-2.5 text-lg font-semibold leading-snug text-paper">
-                  <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-lime" />
-                  {cert.name}
-                </p>
-              </li>
-            );
-          })}
+          {certifications.map((cert, index) => (
+            <li key={cert.name} className="rise card card-hover flex flex-col justify-between gap-8 rounded-3xl p-6" style={delay(index * 50)}>
+              <div className="flex items-start justify-between gap-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/45">{cert.issuer}</p>
+                <span className="outline-number outline-number-lime text-3xl font-extrabold leading-none tracking-tighter">{cert.year}</span>
+              </div>
+              <p className="flex items-start gap-2.5 text-lg font-semibold leading-snug text-paper">
+                <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-lime" />
+                {cert.name}
+              </p>
+            </li>
+          ))}
         </ul>
       </section>
 

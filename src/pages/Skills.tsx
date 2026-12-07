@@ -46,7 +46,7 @@ export default function Skills() {
         <SectionTitle>{skills.stackTitle}</SectionTitle>
         <ul className="rise card mt-8 grid overflow-hidden rounded-3xl md:grid-cols-2">
           {skills.areas.map((item, index) => (
-            <li key={item.title} className={`border-paper/10 p-6 sm:p-8 ${index > 0 ? "border-t" : ""} ${index === 1 ? "md:border-l md:border-t-0" : ""} ${index === 3 ? "md:border-l" : ""}`}>
+            <li key={item.title} className={`border-paper/10 p-6 sm:p-8 ${index > 0 ? "border-t" : ""} ${index === 1 ? "md:border-l md:border-t-0" : ""} ${index === 3 ? "md:border-l" : ""} ${index === 4 ? "md:col-span-2" : ""}`}>
               <div className="flex items-center gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime/10 text-lime">
                   <Icon name={stack[index].icon} className="h-5 w-5" />

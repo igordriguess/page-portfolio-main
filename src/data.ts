@@ -30,6 +30,7 @@ export const jobs = [
 export const degree = { school: "Centro Universitário Moura Lacerda", period: "2017 — 2020" };
 
 export const certifications = [
+  { name: "OCI Enterprise AI Professional", issuer: "Oracle Cloud", year: "2026" },
   { name: "OCI Architect Professional", issuer: "Oracle Cloud", year: "2026" },
   { name: "OCI Migration Architect Professional", issuer: "Oracle Cloud", year: "2026" },
   { name: "Sophos Endpoint Engineer", issuer: "Sophos", year: "2026" },
@@ -45,6 +46,10 @@ export const stack: { icon: IconName; tags: string[] }[] = [
   { icon: "layers", tags: ["Terraform", "Ansible", "Jenkins", "Kubernetes", "Podman"] },
   { icon: "code", tags: ["Python", "TypeScript", "Bash", "PowerShell", "Java"] },
   { icon: "shield", tags: ["Grafana", "Datadog", "Zabbix", "FortiGate", "Sophos"] },
+  {
+    icon: "sparkles",
+    tags: ["LLMs", "RAG", "AI Agents", "MCP", "Tool Calling", "Embeddings", "Vector Search", "Prompt Engineering", "LLM Evals", "Claude", "OCI Generative AI"],
+  },
 ];
 
 // Order matches t.projects.items: the tools each project was built with
